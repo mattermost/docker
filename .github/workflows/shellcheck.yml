@@ -13,6 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run ShellCheck
-        uses: ludeeus/action-shellcheck@00b27aa7cb85167568cb48a3838b75f4265f2bca # master
-        with:
-          scandir: "./scripts"
+        run: |
+          shellcheck --version
+          find ./scripts -type f -name '*.sh' -print0 | xargs -0 shellcheck
